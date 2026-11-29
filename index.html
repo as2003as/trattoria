@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Trattoria — Digital Menu | Prishtinë</title>
+    <!-- Google Fonts: Playfair Display for classic Italian elegance & Plus Jakarta Sans for maximum readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF7F2',
+                        cream: '#F3EDE2',
+                        espresso: '#1E1B18',
+                        terracotta: '#A63A2B',
+                        terracottaDark: '#872D20',
+                        olive: '#3D5A3C',
+                        oliveLight: '#EBF1EB',
+                        sandBorder: '#E4DDD1',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Hide scrollbars cleanly for horizontal pill navigation */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Accessibility Large Text Mode (A+) scaling */
+        html.text-large {
+            font-size: 18.5px;
+        }
+        @media (min-width: 640px) {
+            html.text-large {
+                font-size: 19.5px;
+            }
+        }
+
+        /* Clear focus ring for keyboard & assistive accessibility */
+        button:focus-visible, a:focus-visible, input:focus-visible {
+            outline: 3px solid #A63A2B;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="bg-ivory text-espresso font-sans antialiased selection:bg-terracotta selection:text-white pb-32">
+
+    <!-- Compact Top Header -->
+    <header class="bg-white border-b border-sandBorder">
+        <div class="max-w-5xl mx-auto px-4 pt-5 pb-5 sm:pt-7 sm:pb-6">
+            <!-- Row 1: Brand Title & Language / Text Size Controls -->
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-terracotta mb-1">
+                        <span>🇮🇹</span>
+                        <span id="tagline-text">Cucina Italiana Autentica</span>
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-extrabold text-espresso tracking-tight leading-tight">
+                        Restaurant Trattoria
+                    </h1>
+                </div>
+
+                <!-- Accessibility & Language Controls -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <!-- A / A+ Text Size Toggle -->
+                    <button id="text-size-btn" onclick="toggleTextSize()" aria-label="Toggle Large Text Size"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border-2 border-sandBorder bg-ivory hover:border-espresso text-espresso font-extrabold text-sm transition min-h-[44px]">
+                        <span class="text-xs opacity-75">A</span>
+                        <span class="text-base">/ A+</span>
+                        <span id="text-size-status" class="hidden sm:inline text-xs font-semibold text-espresso/70 ml-0.5">(Normal)</span>
+                    </button>
+
+                    <!-- English / Shqip Toggle -->
+                    <div class="inline-flex items-center bg-ivory border-2 border-sandBorder rounded-xl p-1 min-h-[44px]" role="group" aria-label="Language Switcher">
+                        <button id="lang-sq" onclick="setLanguage('sq')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-espresso/70 hover:text-espresso transition">
+                            SQ
+                        </button>
+                        <button id="lang-en" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-espresso text-white transition">
+                            EN
+                        </button>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: One-Tap Info & Call Bar -->
+            <div class="flex flex-wrap items-center gap-2.5 mb-5 text-sm">
+                <!-- Address Link -->
+                <a href="https://www.google.com/maps/place/Restaurant+Trattoria/@42.648133,21.169496,17z" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-ivory hover:bg-cream border border-sandBorder rounded-xl px-3.5 py-2.5 text-espresso font-medium transition min-h-[44px]">
+                    <span class="text-terracotta" aria-hidden="true">📍</span>
+                    <span>Agim Ramadani, Prishtinë 10000</span>
+                </a>
+
+                <!-- Hours Badge -->
+                <div class="inline-flex items-center gap-2 bg-oliveLight border border-olive/25 rounded-xl px-3.5 py-2.5 text-olive font-semibold min-h-[44px]">
+                    <span aria-hidden="true">🕒</span>
+                    <span id="hours-text">Mon–Sat: 7:45 AM – 11:45 PM • Sun: Closed</span>
+                </div>
+
+                <!-- One-Tap Direct Call Button -->
+                <a href="tel:045682700"
+                   class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracottaDark text-white font-bold rounded-xl px-4 py-2.5 shadow-sm transition min-h-[44px] ml-auto sm:ml-0">
+                    <span aria-hidden="true">📞</span>
+                    <span id="call-btn-label">Call 045 682 700</span>
+                </a>
+            </div>
+
+            <!-- Row 3: Instant Search & Dietary Quick Filter -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                <!-- Instant Search Bar -->
+                <div class="md:col-span-6 relative">
+                    <label for="search-input" class="sr-only">Search menu dishes or ingredients</label>
+                    <svg class="w-5 h-5 text-espresso/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input type="text" id="search-input" oninput="handleSearch(this.value)"
+                           placeholder="Search pasta, pizza, burrata, €..."
+                           class="w-full bg-ivory border-2 border-sandBorder focus:border-terracotta focus:bg-white rounded-xl pl-11 pr-11 py-3 text-base text-espresso placeholder-espresso/50 outline-none transition min-h-[48px]">
+                    <button id="clear-search" onclick="clearSearch()" aria-label="Clear search"
+                            class="hidden absolute right-3 top-1/2 -translate-y-1/2 bg-espresso/10 hover:bg-espresso/20 text-espresso font-bold rounded-full w-7 h-7 items-center justify-center text-sm">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- Easy Dietary / Preference Filter Buttons -->
+                <div class="md:col-span-6 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                    <button data-diet="all" onclick="setDietFilter('all')"
+                            class="diet-btn shrink-0 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-espresso text-white border-2 border-espresso transition min-h-[44px]">
+                        All Dishes
+                    </button>
+                    <button data-diet="favorite" onclick="setDietFilter('favorite')"
+                            class="diet-btn shrink-0 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-white text-espresso border-2 border-sandBorder hover:border-terracotta transition min-h-[44px]">
+                        ★ House Favorites
+                    </button>
+                    <button data-diet="vegetarian" onclick="setDietFilter('vegetarian')"
+                            class="diet-btn shrink-0 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-white text-olive border-2 border-sandBorder hover:border-olive transition min-h-[44px]">
+                        🌿 Vegetarian
+                    </button>
+                    <button data-diet="gf" onclick="setDietFilter('gf')"
+                            class="diet-btn shrink-0 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-white text-espresso border-2 border-sandBorder hover:border-espresso transition min-h-[44px]">
+                        🌾 Gluten-Free Option
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Horizontal Category Pills -->
+    <nav aria-label="Menu Categories" class="sticky top-0 z-30 bg-ivory/95 backdrop-blur-md border-b border-sandBorder shadow-sm">
+        <div class="max-w-5xl mx-auto px-4">
+            <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-3">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Menu Container -->
+    <main class="max-w-5xl mx-auto px-4 pt-6 sm:pt-8">
+        <!-- Menu Sections Wrapper -->
+        <div id="menu-sections" class="space-y-12"></div>
+
+        <!-- Empty Search Fallback -->
+        <div id="empty-state" class="hidden text-center py-14 px-6 bg-white rounded-3xl border border-sandBorder shadow-sm">
+            <div class="text-4xl mb-3" aria-hidden="true">🍝</div>
+            <h2 class="font-serif text-2xl font-bold text-espresso mb-2" id="empty-title">No matching dishes found</h2>
+            <p class="text-espresso/75 mb-6 max-w-md mx-auto" id="empty-desc">
+                Try searching for another ingredient or reset your filters to view our full Italian menu.
+            </p>
+            <button onclick="resetFilters()" class="px-6 py-3 bg-terracotta hover:bg-terracottaDark text-white font-bold rounded-xl transition min-h-[48px]">
+                Show Full Menu
+            </button>
+        </div>
+    </main>
+
+    <!-- Clean Restaurant Footer -->
+    <footer class="mt-16 border-t border-sandBorder bg-white">
+        <div class="max-w-5xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h2 class="font-serif text-2xl font-bold text-espresso mb-2">Restaurant Trattoria</h2>
+                <p class="text-sm text-espresso/75 leading-relaxed">
+                    Warm Italian hospitality in the heart of Prishtinë. Handmade pasta, wood-fired pizza, and fresh morning breakfast prepared daily.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-terracotta mb-2.5">Visit & Hours</h3>
+                <ul class="space-y-1.5 text-sm text-espresso/85">
+                    <li>📍 Agim Ramadani, Prishtinë 10000</li>
+                    <li>🕒 Mon – Sat: 7:45 AM – 11:45 PM</li>
+                    <li>🚫 Sunday: Closed</li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-terracotta mb-2.5">Reservations & Takeout</h3>
+                    <p class="text-sm text-espresso/75 mb-3">Tap below to call our team directly.</p>
+                </div>
+                <a href="tel:045682700" class="inline-flex items-center justify-center gap-2 w-full bg-terracotta hover:bg-terracottaDark text-white font-bold py-3.5 px-5 rounded-xl transition min-h-[48px]">
+                    <span>📞 Call 045 682 700</span>
+                </a>
+            </div>
+        </div>
+        <div class="border-t border-sandBorder py-4 text-center text-xs text-espresso/60">
+            © 2026 Restaurant Trattoria Prishtinë • All prices in Euros (€)
+        </div>
+    </footer>
+
+    <!-- Sticky Bottom Table / Order Estimator Bar -->
+    <div id="estimator-bar" class="fixed bottom-0 inset-x-0 z-40 p-3 sm:p-4 pointer-events-none transition-transform duration-300 translate-y-full">
+        <div class="max-w-3xl mx-auto pointer-events-auto">
+            <button onclick="openEstimatorDrawer()"
+                    class="w-full bg-espresso hover:bg-[#2A2622] text-white rounded-2xl p-4 sm:px-6 shadow-2xl border border-white/10 flex items-center justify-between gap-4 transition min-h-[64px]">
+                <div class="flex items-center gap-3.5">
+                    <span id="bar-item-count" class="bg-terracotta text-white font-extrabold text-base w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+                        0
+                    </span>
+                    <div class="text-left">
+                        <div class="font-bold text-base leading-tight" id="bar-title">My Selection / Bill Estimator</div>
+                        <div class="text-xs text-white/75" id="bar-subtitle">Tap to review items, add a note, or call</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span id="bar-total-price" class="font-serif text-2xl sm:text-3xl font-bold text-[#F5D0A9]">€0.00</span>
+                    <svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+                    </svg>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Slide-Up Bill Estimator Drawer -->
+    <div id="estimator-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-heading">
+        <!-- Backdrop -->
+        <div onclick="closeEstimatorDrawer()" class="absolute inset-0 bg-espresso/70 backdrop-blur-xs"></div>
+
+        <!-- Drawer Sheet -->
+        <div class="absolute bottom-0 inset-x-0 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 w-full md:max-w-xl bg-white border-t md:border border-sandBorder rounded-t-3xl md:rounded-3xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+            <!-- Header -->
+            <div class="px-5 py-4 bg-ivory border-b border-sandBorder flex items-center justify-between">
+                <div>
+                    <h2 id="drawer-heading" class="font-serif text-2xl font-bold text-espresso">My Selection & Bill Estimator</h2>
+                    <p class="text-xs text-espresso/70" id="drawer-sub">Easy table & takeout total calculator</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearSelection()" class="text-xs font-bold text-terracotta hover:bg-terracotta/10 px-3 py-2 rounded-xl transition min-h-[40px]">
+                        Clear All
+                    </button>
+                    <button onclick="closeEstimatorDrawer()" aria-label="Close Estimator"
+                            class="w-10 h-10 rounded-full bg-cream hover:bg-sandBorder text-espresso font-bold flex items-center justify-center transition">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Selected Items List -->
+            <div id="drawer-items-list" class="p-5 overflow-y-auto space-y-3 flex-1">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Optional Table / Takeout Note -->
+            <div class="px-5 pb-3">
+                <label for="order-note" class="block text-xs font-bold text-espresso/80 mb-1.5">
+                    Optional Table Number or Takeout Note:
+                </label>
+                <input type="text" id="order-note" placeholder="e.g., Table 4, or Takeout at 7:30 PM..."
+                       class="w-full bg-ivory border border-sandBorder focus:border-terracotta rounded-xl px-3.5 py-2.5 text-sm text-espresso outline-none">
+            </div>
+
+            <!-- Copy Confirmation Toast -->
+            <div id="copy-feedback" class="hidden mx-5 mb-3 bg-oliveLight border border-olive/30 text-olive text-sm font-bold px-4 py-2.5 rounded-xl text-center">
+                ✓ Order summary copied to clipboard!
+            </div>
+
+            <!-- Footer Totals & Direct Action Buttons -->
+            <div class="p-5 bg-ivory border-t border-sandBorder space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-base font-bold text-espresso/80">Estimated Total</span>
+                    <span id="drawer-total-price" class="font-serif text-3xl font-extrabold text-terracotta">€0.00</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onclick="copySelectionSummary()"
+                            class="flex items-center justify-center gap-2 bg-white hover:bg-cream border-2 border-espresso text-espresso font-bold text-sm py-3.5 px-4 rounded-xl transition min-h-[48px]">
+                        <span>📋 Copy Order</span>
+                    </button>
+                    <a href="tel:045682700"
+                       class="flex items-center justify-center gap-2 bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md transition min-h-[48px]">
+                        <span>📞 Call to Reserve / Order (045 682 700)</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Dataset & Accessibility Logic -->
+    <script>
+        const TRATTORIA_MENU = [
+            {
+                id: 'breakfast',
+                titleEn: 'Breakfast & Morning',
+                titleSq: 'Mëngjesi',
+                hoursNoteEn: 'Served daily 7:45 AM – 12:00 PM',
+                hoursNoteSq: 'Shërbehet çdo ditë 07:45 – 12:00',
+                items: [
+                    {
+                        id: 'br-1',
+                        name: 'Colazione Italiana',
+                        price: 3.50,
+                        descEn: 'Fresh warm cornetto pastry, artisanal fruit jam, butter, freshly squeezed orange juice, and classic Italian espresso.',
+                        descSq: 'Kroasant i ngrohtë i freskët, reçel frutash, gjalpë, lëng portokalli i shtrydhur dhe ekspres klasik italian.',
+                        tags: ['vegetarian', 'favorite']
+                    },
+                    {
+                        id: 'br-2',
+                        name: 'Eggs Benedict Trattoria',
+                        price: 4.80,
+                        descEn: 'Two poached farm eggs over toasted sourdough bread with crispy Prosciutto di Parma and velvety hollandaise sauce.',
+                        descSq: 'Dy vezë të ziera mbi bukë të thekur me Prosciutto di Parma krokante dhe salcë hollandaise.',
+                        tags: ['favorite']
+                    },
+                    {
+                        id: 'br-3',
+                        name: 'Avocado & Poached Egg Bruschetta',
+                        price: 4.50,
+                        descEn: 'Rustic grilled country bread topped with smashed ripe avocado, poached egg, cherry tomatoes, and extra-virgin olive oil.',
+                        descSq: 'Bukë fshati e pjekur me avokado të shtypur, vezë të zier, domate qershi dhe vaj ulliri ekstra të virgjër.',
+                        tags: ['vegetarian', 'gf']
+                    },
+                    {
+                        id: 'br-4',
+                        name: 'Fresh Croissant & Jam',
+                        price: 2.20,
+                        descEn: 'Flaky, golden-baked butter croissant served warm with strawberry or apricot preserve.',
+                        descSq: 'Kroasant i freskët me gjalpë i pjekur në furrë, i shërbyer i ngrohtë me reçel luleshtrydheje ose kajsie.',
+                        tags: ['vegetarian']
+                    },
+                    {
+                        id: 'br-5',
+                        name: 'Omelette al Prosciutto e Formaggio',
+                        price: 4.20,
+                        descEn: 'Three-egg fluffy omelette filled with cooked Italian ham and melted mozzarella, served with toasted rustic bread.',
+                        descSq: 'Omëletë me tre vezë e mbushur me proshutë italiane dhe mocarela të shkrirë, me bukë të thekur.',
+                        tags: ['gf']
+                    }
+                ]
+            },
+            {
+                id: 'antipasti',
+                titleEn: 'Antipasti & Small Plates',
+                titleSq: 'Antipasta & Pjata të Vogla',
+                hoursNoteEn: 'Fresh starters to open your appetite',
+                hoursNoteSq: 'Meze të freskëta tradicionale italiane',
+                items: [
+                    {
+                        id: 'an-1',
+                        name: 'Bruschetta Classica Pomodoro',
+                        price: 3.50,
+                        descEn: 'Grilled Tuscan bread rubbed with garlic and topped with marinated ripe tomatoes, fresh basil, and olive oil.',
+                        descSq: 'Bukë toskane e pjekur me hudhër, domate të freskëta të marinuara, borzilok dhe vaj ulliri.',
+                        tags: ['vegetarian']
+                    },
+                    {
+                        id: 'an-2',
+                        name: 'Burrata & Prosciutto di Parma',
+                        price: 8.50,
+                        descEn: 'Creamy Puglia burrata cheese paired with 18-month aged Prosciutto di Parma, wild rocket, and balsamic glaze.',
+                        descSq: 'Djathë kremoz Burrata nga Puglia me Prosciutto di Parma të stazhionuar, rukola dhe salcë balsamike.',
+                        tags: ['favorite', 'gf']
+                    },
+                    {
+                        id: 'an-3',
+                        name: 'Carpaccio di Manzo',
+                        price: 9.00,
+                        descEn: 'Thinly sliced raw beef tenderloin dressed with lemon emulsion, wild arugula, and shaved Parmigiano-Reggiano.',
+                        descSq: 'Feta të holla fileto viçi të marinuara me limon, rukola të egër dhe djathë Parmigiano-Reggiano.',
+                        tags: ['gf']
+                    },
+                    {
+                        id: 'an-4',
+                        name: 'Caprese Fresca',
+                        price: 5.50,
+                        descEn: 'Thick slices of vine-ripened tomatoes and fresh Fior di Latte mozzarella finished with basil pesto and oregano.',
+                        descSq: 'Domate të freskëta dhe mocarela Fior di Latte me pesto borziloku dhe rigon.',
+                        tags: ['vegetarian', 'gf']
+                    },
+                    {
+                        id: 'an-5',
+                        name: 'Fritto Misto di Calamari',
+                        price: 8.00,
+                        descEn: 'Lightly battered golden fried calamari rings served with fresh lemon wedges and house garlic-herb aioli.',
+                        descSq: 'Unaza kallamari të skuqura krokante të shërbyera me limon të freskët dhe salcë hudhre me erëza.',
+                        tags: []
+                    }
+                ]
+            },
+            {
+                id: 'pasta-risotto',
+                titleEn: 'Handmade Pasta & Risotto',
+                titleSq: 'Pasta Artizanale & Rizoto',
+                hoursNoteEn: 'Prepared al dente to order • Gluten-free pasta available',
+                hoursNoteSq: 'Përgatiten al dente sipas porosisë • Opsion pasta pa gluten',
+                items: [
+                    {
+                        id: 'pa-1',
+                        name: 'Spaghetti Carbonara Autentica',
+                        price: 7.50,
+                        descEn: 'Traditional Roman recipe with crispy guanciale, organic egg yolks, aged Pecorino Romano, and freshly cracked black pepper.',
+                        descSq: 'Recetë tradicionale romane me guanciale krokante, të verdha vezësh, Pecorino Romano dhe piper të zi.',
+                        tags: ['favorite', 'gf']
+                    },
+                    {
+                        id: 'pa-2',
+                        name: 'Tagliatelle al Ragù Bolognese',
+                        price: 7.50,
+                        descEn: 'Fresh handmade egg ribbons tossed in our slow-simmered 4-hour beef and tomato ragù, topped with Parmigiano.',
+                        descSq: 'Tagliatelle të freskëta shtëpie me salcë ragù viçi të zier ngadalë për 4 orë dhe djathë Parmigiano.',
+                        tags: ['favorite', 'gf']
+                    },
+                    {
+                        id: 'pa-3',
+                        name: "Penne all'Arrabbiata",
+                        price: 6.00,
+                        descEn: 'Penne rigate in a vibrant San Marzano tomato sauce infused with garlic, red chili peppers, and fresh parsley.',
+                        descSq: 'Penne me salcë domatesh San Marzano, hudhër, spec djegës të kuq dhe majdanoz të freskët.',
+                        tags: ['vegetarian', 'gf']
+                    },
+                    {
+                        id: 'pa-4',
+                        name: 'Ravioli Ricotta e Spinaci',
+                        price: 7.80,
+                        descEn: 'Delicate handmade pasta pockets stuffed with creamy ricotta and baby spinach in a fragrant sage butter sauce.',
+                        descSq: 'Ravioli të punuara me dorë të mbushura me rikota dhe spinaq, të shërbyera me gjalpë dhe sherebelë.',
+                        tags: ['vegetarian']
+                    },
+                    {
+                        id: 'pa-5',
+                        name: 'Risotto ai Funghi Porcini e Tartufo',
+                        price: 9.50,
+                        descEn: 'Creamy Carnaroli rice slow-cooked with wild porcini mushrooms, white wine, Parmigiano, and black truffle aroma.',
+                        descSq: 'Rizoto kremoz Carnaroli me kërpudha të egra porcini, verë të bardhë, Parmigiano dhe aromë tartufi të zi.',
+                        tags: ['vegetarian', 'favorite', 'gf']
+                    },
+                    {
+                        id: 'pa-6',
+                        name: 'Lasagna della Casa',
+                        price: 7.50,
+                        descEn: 'Oven-baked layers of fresh pasta sheets, rich beef Bolognese, creamy béchamel sauce, and melted mozzarella.',
+                        descSq: 'Shtresa pastash të freskëta të pjekura në furrë me ragù viçi, salcë beshamel dhe mocarela të shkrirë.',
+                        tags: ['favorite']
+                    }
+                ]
+            },
+            {
+                id: 'pizza',
+                titleEn: 'Wood-Fired Pizza',
+                titleSq: 'Pica në Furrë Druri',
+                hoursNoteEn: '48-hour fermented dough baked crisp in our stone oven',
+                hoursNoteSq: 'Brumë i fermentuar 48 orë i pjekur në furrë guri',
+                items: [
+                    {
+                        id: 'pz-1',
+                        name: 'Margherita Classica',
+                        price: 5.50,
+                        descEn: 'Crushed San Marzano tomatoes, fresh Fior di Latte mozzarella, sweet basil leaves, and extra-virgin olive oil.',
+                        descSq: 'Salcë domatesh San Marzano, mocarela e freskët Fior di Latte, gjethe borziloku dhe vaj ulliri.',
+                        tags: ['vegetarian']
+                    },
+                    {
+                        id: 'pz-2',
+                        name: 'Diavola Piccante',
+                        price: 7.00,
+                        descEn: 'Tomato sauce, melted mozzarella, spicy Calabrian salami, chili flakes, and a drizzle of olive oil.',
+                        descSq: 'Salcë domatesh, mocarela e shkrirë, sallam pikant kalabrez dhe spec djegës.',
+                        tags: ['favorite']
+                    },
+                    {
+                        id: 'pz-3',
+                        name: 'Quattro Formaggi',
+                        price: 7.50,
+                        descEn: 'Rich white pizza blended with mozzarella, Gorgonzola dolce, Fontina, and aged Parmigiano-Reggiano.',
+                        descSq: 'Picë e bardhë me katër djathëra: mocarela, Gorgonzola, Fontina dhe Parmigiano-Reggiano.',
+                        tags: ['vegetarian']
+                    },
+                    {
+                        id: 'pz-4',
+                        name: 'Prosciutto e Rucola',
+                        price: 8.00,
+                        descEn: 'Tomato base and mozzarella topped after baking with Prosciutto di Parma, fresh wild rocket, and Parmesan shavings.',
+                        descSq: 'Bazë domatesh dhe mocarela, e mbushur pas pjekjes me Prosciutto di Parma, rukola dhe djathë Parmigiano.',
+                        tags: []
+                    },
+                    {
+                        id: 'pz-5',
+                        name: 'Trattoria Speciale',
+                        price: 8.50,
+                        descEn: 'Our signature house pizza with tomato sauce, burrata cream, cherry tomatoes, bresaola, and truffle oil.',
+                        descSq: 'Pica speciale e shtëpisë me salcë domatesh, krem burrata, domate qershi, bresaola dhe vaj tartufi.',
+                        tags: ['favorite']
+                    }
+                ]
+            },
+            {
+                id: 'mains',
+                titleEn: 'Main Courses (Secondi)',
+                titleSq: 'Pjata Kryesore (Secondi)',
+                hoursNoteEn: 'Hearty Italian classics served with seasonal sides',
+                hoursNoteSq: 'Specialitete klasike italiane me garniturë',
+                items: [
+                    {
+                        id: 'mn-1',
+                        name: 'Pollo alla Parmigiana',
+                        price: 9.50,
+                        descEn: 'Crispy herb-breaded chicken breast baked with rich tomato marinara and melted mozzarella, served with roasted potatoes.',
+                        descSq: 'Gjoks pule krokant i pjekur me salcë domatesh dhe mocarela të shkrirë, shoqëruar me patate furre.',
+                        tags: []
+                    },
+                    {
+                        id: 'mn-2',
+                        name: 'Saltimbocca alla Romana',
+                        price: 12.50,
+                        descEn: 'Tender veal medallions topped with Prosciutto di Parma and fresh sage, pan-seared in a delicate white wine butter sauce.',
+                        descSq: 'Medalione të njoma viçi me Prosciutto di Parma dhe sherebelë, të gatuara me salcë vere të bardhë dhe gjalpë.',
+                        tags: ['favorite', 'gf']
+                    },
+                    {
+                        id: 'mn-3',
+                        name: 'Filetto di Branzino alla Griglia',
+                        price: 13.50,
+                        descEn: 'Chargrilled Mediterranean sea bass fillet served with sautéed garlic spinach, cherry tomatoes, and lemon-herb dressing.',
+                        descSq: 'Fileto levreku mesdhetar në skarë, shoqëruar me spinaq me hudhër, domate qershi dhe salcë limoni.',
+                        tags: ['gf']
+                    },
+                    {
+                        id: 'mn-4',
+                        name: 'Tagliata di Manzo con Rucola e Grana',
+                        price: 15.50,
+                        descEn: 'Sliced chargrilled prime beef ribeye served medium-rare over wild arugula, Grana Padano flakes, and aged balsamic.',
+                        descSq: 'Biftek viçi i pjekur në skarë i prerë në feta mbi rukola të freskët, djathë Grana Padano dhe salcë balsamike.',
+                        tags: ['favorite', 'gf']
+                    }
+                ]
+            },
+            {
+                id: 'desserts',
+                titleEn: 'Desserts (Dolci)',
+                titleSq: 'Ëmbëlsira (Dolci)',
+                hoursNoteEn: 'Homemade sweet endings crafted in our kitchen',
+                hoursNoteSq: 'Ëmbëlsira të përgatitura në kuzhinën tonë',
+                items: [
+                    {
+                        id: 'ds-1',
+                        name: 'Tiramisù della Casa',
+                        price: 4.00,
+                        descEn: 'Classic Venetian dessert with espresso-soaked savoiardi biscuits, whipped mascarpone cream, and dark cocoa powder.',
+                        descSq: 'Ëmbëlsirë klasike me biskota savoiardi të zhytura në ekspres, krem mascarpone dhe kakao.',
+                        tags: ['vegetarian', 'favorite']
+                    },
+                    {
+                        id: 'ds-2',
+                        name: 'Panna Cotta ai Frutti di Bosco',
+                        price: 3.80,
+                        descEn: 'Silky Madagascar vanilla bean cream pudding topped with a warm wild forest berry compote.',
+                        descSq: 'Krem i butë me vanilje natyrale i mbuluar me salcë frutash pylli të freskëta.',
+                        tags: ['vegetarian', 'gf']
+                    },
+                    {
+                        id: 'ds-3',
+                        name: 'Cannoli Siciliani',
+                        price: 4.20,
+                        descEn: 'Crisp fried pastry shells filled to order with sweet sheep-milk ricotta, candied orange peel, and crushed pistachios.',
+                        descSq: 'Brumë krokant sicilian i mbushur me rikota të ëmbël, lëkurë portokalli dhe fëstëkë të grirë.',
+                        tags: ['vegetarian']
+                    },
+                    {
+                        id: 'ds-4',
+                        name: 'Tortino al Cioccolato Caldo',
+                        price: 4.50,
+                        descEn: 'Warm dark chocolate fondant cake with a molten lava center, served with a scoop of vanilla gelato.',
+                        descSq: 'Tortë e ngrohtë me çokollatë të zezë të shkrirë në qendër, shoqëruar me akullore vanilje.',
+                        tags: ['vegetarian']
+                    }
+                ]
+            },
+            {
+                id: 'drinks',
+                titleEn: 'Coffee, Tea & Wine',
+                titleSq: 'Kafe, Çaj & Verëra',
+                hoursNoteEn: 'Italian espresso bar, loose-leaf teas & curated wines',
+                hoursNoteSq: 'Kafe ekspres italiane, çajra natyralë dhe verëra të përzgjedhura',
+                items: [
+                    {
+                        id: 'dr-1',
+                        name: 'Espresso',
+                        price: 1.20,
+                        descEn: 'Rich, full-bodied 100% Arabica Italian espresso shot.',
+                        descSq: 'Ekspres klasik italian 100% Arabica me aromë të pasur.',
+                        tags: ['vegetarian', 'gf']
+                    },
+                    {
+                        id: 'dr-2',
+                        name: 'Cappuccino',
+                        price: 1.80,
+                        descEn: 'Single espresso topped with velvety steamed milk and silky microfoam.',
+                        descSq: 'Ekspres me qumësht të ngrohtë dhe shkumë të butë kremoze.',
+                        tags: ['vegetarian', 'gf']
+                    },
+                    {
+                        id: 'dr-3',
+                        name: 'Artisan Loose-Leaf Tea Selection',
+                        price: 2.00,
+                        descEn: 'Choice of Earl Grey, Chamomile Blossom, Peppermint, or Wild Mountain Herb tea served in a glass pot.',
+                        descSq: 'Zgjedhje mes çajit Earl Grey, kamomil, mente ose çaj mali në çajnik xhami.',
+                        tags: ['vegetarian', 'gf']
+                    },
+                    {
+                        id: 'dr-4',
+                        name: 'House Red / White Wine Glass',
+                        price: 3.50,
+                        descEn: '150ml glass of crisp Pinot Grigio (White) or smooth Montepulciano (Red).',
+                        descSq: 'Gotë 150ml Pinot Grigio (e bardhë) ose Montepulciano (e kuqe).',
+                        tags: ['vegetarian', 'gf']
+                    },
+                    {
+                        id: 'dr-5',
+                        name: 'Chianti Classico Bottle',
+                        price: 22.00,
+                        descEn: '750ml DOCG Tuscan Sangiovese red wine with notes of ripe cherry, violet, and subtle oak.',
+                        descSq: 'Shishe 750ml verë e kuqe toskane DOCG Sangiovese me nota qershie dhe vjollce.',
+                        tags: ['vegetarian', 'gf']
+                    },
+                    {
+                        id: 'dr-6',
+                        name: 'Aperol Spritz',
+                        price: 4.50,
+                        descEn: 'Classic Italian aperitivo crafted with Aperol, chilled Prosecco, soda water, and a fresh orange slice.',
+                        descSq: 'Aperitiv klasik italian me Aperol, Prosecco të ftohtë, ujë të gazuar dhe fetë portokalli.',
+                        tags: ['vegetarian', 'favorite', 'gf']
+                    }
+                ]
+            }
+        ];
+
+        // State
+        let currentLang = 'en';
+        let activeDiet = 'all';
+        let searchQuery = '';
+        let isLargeText = false;
+        let selection = {}; // { itemId: { item, qty } }
+
+        // Currency formatter
+        function formatEuro(val) {
+            return '€' + val.toFixed(2);
+        }
+
+        // Toggle Large Text Mode (A / A+)
+        function toggleTextSize() {
+            isLargeText = !isLargeText;
+            const htmlEl = document.documentElement;
+            const btn = document.getElementById('text-size-btn');
+            const statusSpan = document.getElementById('text-size-status');
+
+            if (isLargeText) {
+                htmlEl.classList.add('text-large');
+                btn.classList.remove('bg-ivory', 'text-espresso', 'border-sandBorder');
+                btn.classList.add('bg-espresso', 'text-white', 'border-espresso');
+                statusSpan.textContent = currentLang === 'en' ? '(Large)' : '(I madh)';
+                statusSpan.classList.remove('text-espresso/70');
+                statusSpan.classList.add('text-white/80');
+            } else {
+                htmlEl.classList.remove('text-large');
+                btn.classList.add('bg-ivory', 'text-espresso', 'border-sandBorder');
+                btn.classList.remove('bg-espresso', 'text-white', 'border-espresso');
+                statusSpan.textContent = currentLang === 'en' ? '(Normal)' : '(Normal)';
+                statusSpan.classList.add('text-espresso/70');
+                statusSpan.classList.remove('text-white/80');
+            }
+        }
+
+        // Render Sticky Category Pills (including 'All')
+        function renderCategoryPills() {
+            const container = document.getElementById('category-pills');
+            const allLabel = currentLang === 'en' ? 'All' : 'Të gjitha';
+
+            const allPill = `
+                <button onclick="scrollToTopMenu()" data-pill-id="all"
+                        class="cat-pill shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition min-h-[44px] bg-terracotta text-white shadow-xs">
+                    ${allLabel}
+                </button>
+            `;
+
+            const sectionPills = TRATTORIA_MENU.map(cat => {
+                const title = currentLang === 'en' ? cat.titleEn : cat.titleSq;
+                return `
+                    <a href="#sec-${cat.id}" data-pill-id="sec-${cat.id}"
+                       class="cat-pill shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition min-h-[44px] inline-flex items-center bg-white text-espresso border border-sandBorder hover:border-terracotta">
+                        ${title}
+                    </a>
+                `;
+            }).join('');
+
+            container.innerHTML = allPill + sectionPills;
+        }
+
+        function scrollToTopMenu() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Dietary Badges inside Dish Cards
+        function renderDishTags(tags) {
+            if (!tags || tags.length === 0) return '';
+            return tags.map(tag => {
+                if (tag === 'vegetarian') {
+                    return `<span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-md bg-oliveLight text-olive border border-olive/20">🌿 ${currentLang === 'en' ? 'Vegetarian' : 'Vegjetariane'}</span>`;
+                }
+                if (tag === 'favorite') {
+                    return `<span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#FDF0ED] text-terracotta border border-terracotta/20">★ ${currentLang === 'en' ? 'House Favorite' : 'E Preferuara'}</span>`;
+                }
+                if (tag === 'gf') {
+                    return `<span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-md bg-ivory text-espresso/80 border border-sandBorder">🌾 ${currentLang === 'en' ? 'Gluten-Free option' : 'Opsion pa gluten'}</span>`;
+                }
+                return '';
+            }).join('');
+        }
+
+        // Render Menu Sections & Cards
+        function renderMenu() {
+            const wrapper = document.getElementById('menu-sections');
+            const emptyState = document.getElementById('empty-state');
+            let visibleCount = 0;
+
+            const sectionsHTML = TRATTORIA_MENU.map(cat => {
+                const filteredItems = cat.items.filter(item => {
+                    if (activeDiet !== 'all' && !item.tags.includes(activeDiet)) {
+                        return false;
+                    }
+                    if (searchQuery.trim() !== '') {
+                        const q = searchQuery.toLowerCase();
+                        const matchName = item.name.toLowerCase().includes(q);
+                        const matchDesc = item.descEn.toLowerCase().includes(q) || item.descSq.toLowerCase().includes(q);
+                        const matchPrice = item.price.toFixed(2).includes(q);
+                        return matchName || matchDesc || matchPrice;
+                    }
+                    return true;
+                });
+
+                if (filteredItems.length === 0) return '';
+                visibleCount += filteredItems.length;
+
+                const title = currentLang === 'en' ? cat.titleEn : cat.titleSq;
+                const note = currentLang === 'en' ? cat.hoursNoteEn : cat.hoursNoteSq;
+
+                const cardsHTML = filteredItems.map(item => {
+                    const desc = currentLang === 'en' ? item.descEn : item.descSq;
+                    const qty = selection[item.id] ? selection[item.id].qty : 0;
+
+                    return `
+                        <article class="bg-white rounded-2xl border border-sandBorder hover:border-terracotta/50 p-5 shadow-xs flex flex-col justify-between transition">
+                            <div>
+                                <!-- Top Row: Dish Name & Bold Euro Price -->
+                                <div class="flex items-start justify-between gap-4 mb-2">
+                                    <h3 class="font-serif text-xl font-bold text-espresso leading-snug">
+                                        ${item.name}
+                                    </h3>
+                                    <span class="font-sans text-xl font-extrabold text-terracotta shrink-0">
+                                        ${formatEuro(item.price)}
+                                    </span>
+                                </div>
+
+                                <!-- Plain-Language Description -->
+                                <p class="text-sm sm:text-base text-espresso/80 leading-relaxed mb-4">
+                                    ${desc}
+                                </p>
+                            </div>
+
+                            <!-- Bottom Row: Dietary Tags + Easy One-Tap '+' Button -->
+                            <div class="pt-3 border-t border-sandBorder/70 flex items-center justify-between gap-3 flex-wrap">
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${renderDishTags(item.tags)}
+                                </div>
+
+                                <!-- One-Tap Add / Quantity Stepper -->
+                                <div class="ml-auto">
+                                    ${qty === 0 ? `
+                                        <button onclick="addItem('${item.id}')" aria-label="Add ${item.name} to selection"
+                                                class="inline-flex items-center gap-1.5 bg-ivory hover:bg-terracotta text-espresso hover:text-white border-2 border-sandBorder hover:border-terracotta font-bold text-sm px-4 py-2 rounded-xl transition min-h-[44px]">
+                                            <span class="text-lg leading-none">+</span>
+                                            <span>${currentLang === 'en' ? 'Add' : 'Shto'}</span>
+                                        </button>
+                                    ` : `
+                                        <div class="inline-flex items-center bg-espresso text-white rounded-xl p-1 font-bold text-sm min-h-[44px]">
+                                            <button onclick="changeQty('${item.id}', -1)" aria-label="Decrease quantity of ${item.name}"
+                                                    class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-white/15 transition text-lg">−</button>
+                                            <span class="px-3 font-extrabold">${qty}</span>
+                                            <button onclick="changeQty('${item.id}', 1)" aria-label="Increase quantity of ${item.name}"
+                                                    class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-white/15 transition text-lg">+</button>
+                                        </div>
+                                    `}
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                return `
+                    <section id="sec-${cat.id}" class="menu-section scroll-mt-24">
+                        <div class="mb-5 pb-3 border-b-2 border-sandBorder flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                            <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-espresso">
+                                ${title}
+                            </h2>
+                            <p class="text-sm font-medium text-espresso/70">
+                                ${note}
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                            ${cardsHTML}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+
+            wrapper.innerHTML = sectionsHTML;
+
+            if (visibleCount === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // Find Item Helper
+        function getItemById(id) {
+            for (const cat of TRATTORIA_MENU) {
+                const found = cat.items.find(i => i.id === id);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        // Selection / Bill Estimator Functions
+        function addItem(id) {
+            const item = getItemById(id);
+            if (!item) return;
+            if (!selection[id]) {
+                selection[id] = { item, qty: 1 };
+            } else {
+                selection[id].qty += 1;
+            }
+            renderMenu();
+            updateEstimatorUI();
+        }
+
+        function changeQty(id, delta) {
+            if (!selection[id]) return;
+            selection[id].qty += delta;
+            if (selection[id].qty <= 0) {
+                delete selection[id];
+            }
+            renderMenu();
+            updateEstimatorUI();
+        }
+
+        function clearSelection() {
+            selection = {};
+            renderMenu();
+            updateEstimatorUI();
+            closeEstimatorDrawer();
+        }
+
+        function updateEstimatorUI() {
+            const entries = Object.values(selection);
+            const count = entries.reduce((sum, e) => sum + e.qty, 0);
+            const total = entries.reduce((sum, e) => sum + (e.item.price * e.qty), 0);
+
+            const bar = document.getElementById('estimator-bar');
+            document.getElementById('bar-item-count').textContent = count;
+            document.getElementById('bar-total-price').textContent = formatEuro(total);
+            document.getElementById('drawer-total-price').textContent = formatEuro(total);
+
+            if (count > 0) {
+                bar.classList.remove('translate-y-full');
+            } else {
+                bar.classList.add('translate-y-full');
+            }
+
+            const listEl = document.getElementById('drawer-items-list');
+            if (entries.length === 0) {
+                listEl.innerHTML = `<p class="text-center text-sm text-espresso/60 py-8">No items selected yet. Tap "+ Add" on any dish to calculate your total.</p>`;
+            } else {
+                listEl.innerHTML = entries.map(({ item, qty }) => `
+                    <div class="flex items-center justify-between gap-3 bg-ivory border border-sandBorder rounded-2xl p-3.5">
+                        <div class="min-w-0">
+                            <div class="font-bold text-base text-espresso truncate">${item.name}</div>
+                            <div class="text-xs font-semibold text-terracotta">${formatEuro(item.price)} each</div>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <div class="inline-flex items-center bg-white border border-sandBorder rounded-xl p-0.5 text-sm font-bold">
+                                <button onclick="changeQty('${item.id}', -1)" class="w-9 h-9 flex items-center justify-center hover:text-terracotta">−</button>
+                                <span class="px-2.5">${qty}</span>
+                                <button onclick="changeQty('${item.id}', 1)" class="w-9 h-9 flex items-center justify-center hover:text-terracotta">+</button>
+                            </div>
+                            <span class="font-bold text-base text-espresso w-16 text-right">
+                                ${formatEuro(item.price * qty)}
+                            </span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openEstimatorDrawer() {
+            document.getElementById('estimator-drawer').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEstimatorDrawer() {
+            document.getElementById('estimator-drawer').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Copy Order Summary (using document.execCommand('copy') for iframe reliability)
+        function copySelectionSummary() {
+            const entries = Object.values(selection);
+            if (entries.length === 0) return;
+            const total = entries.reduce((sum, e) => sum + (e.item.price * e.qty), 0);
+            const note = document.getElementById('order-note').value.trim();
+
+            const lines = [
+                '🇮🇹 RESTAURANT TRATTORIA — ORDER SUMMARY',
+                '----------------------------------------',
+                ...entries.map(({ item, qty }) => `${qty}x ${item.name} — ${formatEuro(item.price * qty)}`),
+                '----------------------------------------',
+                `ESTIMATED TOTAL: ${formatEuro(total)}`,
+                note ? `Note: ${note}` : '',
+                '📍 Agim Ramadani, Prishtinë | 📞 045 682 700'
+            ].filter(Boolean);
+
+            const textarea = document.createElement('textarea');
+            textarea.value = lines.join('\n');
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const toast = document.getElementById('copy-feedback');
+                toast.classList.remove('hidden');
+                setTimeout(() => toast.classList.add('hidden'), 2600);
+            } catch (e) {
+                console.error('Copy failed', e);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Filter & Search Handlers
+        function setDietFilter(diet) {
+            activeDiet = diet;
+            document.querySelectorAll('.diet-btn').forEach(btn => {
+                if (btn.dataset.diet === diet) {
+                    btn.className = 'diet-btn shrink-0 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-espresso text-white border-2 border-espresso transition min-h-[44px]';
+                } else {
+                    const baseColor = btn.dataset.diet === 'vegetarian' ? 'text-olive' : 'text-espresso';
+                    btn.className = `diet-btn shrink-0 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-white ${baseColor} border-2 border-sandBorder hover:border-terracotta transition min-h-[44px]`;
+                }
+            });
+            renderMenu();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val;
+            const clearBtn = document.getElementById('clear-search');
+            if (val.length > 0) {
+                clearBtn.classList.remove('hidden');
+                clearBtn.classList.add('flex');
+            } else {
+                clearBtn.classList.add('hidden');
+                clearBtn.classList.remove('flex');
+            }
+            renderMenu();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            handleSearch('');
+        }
+
+        function resetFilters() {
+            clearSearch();
+            setDietFilter('all');
+        }
+
+        // Language Switcher (English / Shqip)
+        function setLanguage(lang) {
+            currentLang = lang;
+            const btnEn = document.getElementById('lang-en');
+            const btnSq = document.getElementById('lang-sq');
+
+            if (lang === 'en') {
+                btnEn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-espresso text-white transition';
+                btnSq.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-espresso/70 hover:text-espresso transition';
+                document.getElementById('hours-text').textContent = 'Mon–Sat: 7:45 AM – 11:45 PM • Sun: Closed';
+                document.getElementById('call-btn-label').textContent = 'Call 045 682 700';
+                document.getElementById('search-input').placeholder = 'Search pasta, pizza, burrata, €...';
+                document.getElementById('bar-title').textContent = 'My Selection / Bill Estimator';
+                document.getElementById('bar-subtitle').textContent = 'Tap to review items, add a note, or call';
+            } else {
+                btnSq.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-espresso text-white transition';
+                btnEn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-espresso/70 hover:text-espresso transition';
+                document.getElementById('hours-text').textContent = 'Hën–Sht: 07:45 – 23:45 • Die: Mbyllur';
+                document.getElementById('call-btn-label').textContent = 'Telefono 045 682 700';
+                document.getElementById('search-input').placeholder = 'Kërko pasta, pica, burrata, €...';
+                document.getElementById('bar-title').textContent = 'Përzgjedhja Ime / Llogaritësi';
+                document.getElementById('bar-subtitle').textContent = 'Prekni për të parë porosinë ose telefonuar';
+            }
+
+            renderCategoryPills();
+            renderMenu();
+        }
+
+        // Auto-Highlighting Scroll-Spy for Sticky Category Pills
+        function initScrollSpy() {
+            window.addEventListener('scroll', () => {
+                const sections = document.querySelectorAll('.menu-section');
+                let activeId = 'all';
+
+                sections.forEach(sec => {
+                    const rect = sec.getBoundingClientRect();
+                    if (rect.top <= 160) {
+                        activeId = sec.id;
+                    }
+                });
+
+                document.querySelectorAll('.cat-pill').forEach(pill => {
+                    if (pill.dataset.pillId === activeId) {
+                        pill.className = 'cat-pill shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition min-h-[44px] inline-flex items-center bg-terracotta text-white shadow-xs';
+                        pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                    } else {
+                        pill.className = 'cat-pill shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition min-h-[44px] inline-flex items-center bg-white text-espresso border border-sandBorder hover:border-terracotta';
+                    }
+                });
+            }, { passive: true });
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCategoryPills();
+            renderMenu();
+            initScrollSpy();
+        });
+    </script>
+</body>
+</html>
